@@ -1,1 +1,1 @@
-./libs/love2d/windows/love.exe Project
+.\libs\love2d\windows\love.exe src
