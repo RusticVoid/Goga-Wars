@@ -1,1 +1,1 @@
-love ./src
+./libs/love2d/linux/love.appimage ./src
