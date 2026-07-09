@@ -3,6 +3,8 @@ plant.__index = plant
 setmetatable(plant, entity)
 
 function plant:init()
+    self.type = "plant"
+
     self:setTexuture("plant_stage0")
 
     self.growth = 0
@@ -13,10 +15,10 @@ function plant:init()
     self.timeTillSeedGrown = math.random(1, 10)
 end
 
-function plant:update(dt)
+function plant:update()
     if self.grown then
     
-        self.seedGrowth = self.seedGrowth + 1 * dt
+        self.seedGrowth = self.seedGrowth + 1 * deltaTime
         
         if (self.seedGrowth > self.timeTillSeedGrown) then
             self.seedGrowth = 0
@@ -35,7 +37,7 @@ function plant:update(dt)
             end
         end
     else
-        self.growth = self.growth + 1 * dt
+        self.growth = self.growth + 1 * deltaTime
 
         if self.growth > self.timeTillGrown then
             self:setTexuture("plant_stage1")

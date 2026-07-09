@@ -11,6 +11,7 @@ function entity:new(x, y)
     self:setTexuture("no_texture", 0.2)
 
     self.alive = true
+    self.type = "no_type"
 
     self:init()
 
@@ -39,12 +40,12 @@ end
 
 Entities = {}
 
-function updateEntities(dt)
+function updateEntities()
     deadList = {}
 
     for i = 1, #Entities do
         if (Entities[i].alive == true) then
-            Entities[i]:update(dt)
+            Entities[i]:update()
         else
             deadList[#deadList+1] = i
         end

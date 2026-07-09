@@ -19,18 +19,18 @@ function player.new()
 	return self
 end
 
-function player:update(dt)
+function player:update()
     if love.keyboard.isDown("w") then
-		self.y = self.y - self.speed * dt/gameSpeed
+		self.y = self.y - self.speed * deltaTime/gameSpeed
 	end
 	if love.keyboard.isDown("s") then
-		self.y = self.y + self.speed * dt/gameSpeed
+		self.y = self.y + self.speed * deltaTime/gameSpeed
 	end
 	if love.keyboard.isDown("a") then
-		self.x = self.x - self.speed * dt/gameSpeed
+		self.x = self.x - self.speed * deltaTime/gameSpeed
 	end
 	if love.keyboard.isDown("d") then
-		self.x = self.x + self.speed * dt/gameSpeed
+		self.x = self.x + self.speed * deltaTime/gameSpeed
 	end
 
 	if self.selecting == true then

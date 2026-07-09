@@ -45,3 +45,7 @@ function collision(x1, y1, x1Width, y1Height, x2, y2, x2Width, y2Height)
         return false
     end
 end
+
+function getDistance(point1, point2)
+	return math.sqrt((point2.x - point1.x)^2+(point2.y-point1.y)^2)
+end

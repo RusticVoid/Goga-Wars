@@ -18,17 +18,21 @@ function love.load()
 	Camera.target = Player
 
 	gameSpeed = 1
+	deltaTime = 0
+
+	debug = false
 end
 
 function love.update(dt)
 	dt = dt * gameSpeed
+	deltaTime = dt
 
 	windowWidth, windowHeight = love.graphics.getDimensions()
 
-	Player:update(dt)
+	Player:update()
 	Camera:update()
 
-	updateEntities(dt)
+	updateEntities()
 end
 
 function love.mousepressed(x, y, button)
